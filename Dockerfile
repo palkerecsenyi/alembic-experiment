@@ -17,13 +17,11 @@ RUN apt-get install -y docker-ce docker-ce-cli
 
 WORKDIR /opt/invenio-github
 RUN python -m venv .venv
-RUN . .venv/bin/activate
-RUN pip install -e ".[tests,opensearch2]"
+RUN . .venv/bin/activate && pip install -e ".[tests,opensearch2]"
 
 WORKDIR /opt/invenio-vocabularies
 RUN python -m venv .venv
-RUN . .venv/bin/activate
-RUN pip install -e ".[tests,opensearch2]"
+RUN . .venv/bin/activate && pip install -e ".[tests,opensearch2]"
 
 WORKDIR /opt
 CMD ["/bin/bash"]
